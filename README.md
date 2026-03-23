@@ -1,46 +1,118 @@
 # XpertAI Plugin Repository
 
-This is the source code repository for plugins on the [XpertAI platform](https://github.com/xpert-ai/xpert). The `xpertai/` folder contains officially maintained plugin projects. Partners or community contributors can create independent project folders in the root directory according to their company or organization, and maintain their own plugin code within. For plugin development and release processes, please refer to the official documentation: <https://xpertai.cn/docs/plugin/>.
+> The official source code repository for [XpertAI platform](https://github.com/xpert-ai/xpert) plugins.
+
+This repository hosts plugin source code for extending the XpertAI platform. The `xpertai/` directory contains officially maintained plugin projects, built and managed using Nx. Partners and community contributors can create independent project folders at the repository root using their organization name to maintain their own plugins.
+
+📖 For detailed plugin development and release guidelines, visit the [official documentation](https://xpertai.cn/docs/plugin/).
 
 ## Repository Structure
 
-- `xpertai/`: Official plugin projects, managed with the Nx build tool for multiple plugin packages.
-- `<your-org>/`: Partner or community contributor plugin directories (example). Please create a top-level directory using your company or organization’s English name, and maintain plugin projects within.
+```
+xpert-plugins/
+├── xpertai/              # Official plugins (Nx monorepo)
+│   ├── models/           # AI model integrations
+│   ├── tools/            # Tool plugins
+│   ├── packages/         # Service and utility plugins
+│   └── databases/       # Database connectors
+└── <your-org>/          # Partner/community plugins
+    └── <plugin-name>/    # Your plugin projects
+```
+
+**Directory Overview**
+
+| Directory | Description |
+|-----------|-------------|
+| `xpertai/` | Officially maintained plugins, built with Nx monorepo tooling |
+| `<your-org>/` | Partner or community plugins (use your organization's English name) |
 
 ## Getting Started
 
-1. Clone the repository and enter the root directory.
-2. To view or participate in official plugin development:
-    - Enter `xpertai/` and run `npm install` to install dependencies.
-    - Use `npx nx graph` or `npx nx list` to explore current plugins and tasks.
-    - Common commands:
-      - `npx nx build <project>` to build a plugin.
-      - `npx nx test <project>` to run unit tests.
-      - `npx nx lint <project>` to perform code linting.
-3. To create a new partner plugin:
-    - Add a new `<your-org>/` (your company/organization’s English name) directory in the repository root.
-    - Refer to the [official documentation](https://xpertai.cn/docs/plugin/) or the sample projects in `xpertai/` to initialize your project structure.
-    - You can also use the plugin project template repository to get started quickly: <https://github.com/xpert-ai/xpert-plugins-starter>.
-    - It is recommended to provide a README or documentation explaining the plugin’s purpose, dependencies, and usage.
+### Developing Official Plugins
 
-## Development and Contribution Process
+```bash
+# Clone the repository
+git clone https://github.com/xpert-ai/xpert-plugins.git
+cd xpert-plugins/xpertai
 
-- Please follow the coding, testing, and release standards in your project directory, and ensure local builds and tests pass before submitting.
-- Before submitting a Pull Request, please ensure:
-  - Your code passes necessary Lint, Test, and Build checks.
-  - Relevant documentation is updated (such as plugin README, CHANGELOG, etc.).
-  - You comply with your organization’s internal naming and branching conventions, as well as those of this repository.
-- For changes to public files or official plugins, please communicate with the maintenance team first to ensure alignment.
+# Install dependencies
+npm install
 
-## Plugin Release and Registration
+# Explore available plugins and tasks
+npx nx graph          # Visual project dependency graph
+npx nx list           # List all available projects
 
-1. Complete the plugin packaging and release process according to the official guide: <https://xpertai.cn/docs/plugin/>.
-2. After releasing your plugin, you can register its metadata in the registry repository: <https://github.com/xpert-ai/xpert-plugin-registry>.
-3. When registering, please provide complete metadata (plugin name, version, description, dependencies, maintainer contact, etc.) and keep the information up to date.
+# Common development commands
+npx nx build <project>   # Build a specific plugin
+npx nx test <project>    # Run unit tests
+npx nx lint <project>    # Run linting
+```
 
-## Support and Feedback
+### Creating Partner/Community Plugins
 
-- For issues with the official platform: contact XpertAI support channels or your enterprise customer success contact.
-- For repository maintenance issues: create an issue in the GitHub Issues section, describing the situation and steps to reproduce.
+1. **Create your organization directory**
+   ```bash
+   mkdir -p <your-org>/<plugin-name>
+   ```
 
-Thank you for contributing to the XpertAI plugin ecosystem!
+2. **Initialize your project**
+   - Follow the [official documentation](https://xpertai.cn/docs/plugin/)
+   - Reference sample projects in `xpertai/` for structure
+   - Use the [plugin starter template](https://github.com/xpert-ai/xpert-plugins-starter) for quick setup
+
+3. **Document your plugin**
+   - Include a README with purpose, dependencies, and usage instructions
+   - Provide clear installation and configuration steps
+
+## Development Guidelines
+
+### Before Submitting
+
+- ✅ Ensure all lint checks pass
+- ✅ Run unit tests and verify they pass
+- ✅ Complete a successful local build
+- ✅ Update relevant documentation (README, CHANGELOG)
+- ✅ Follow your organization's naming and branching conventions
+
+### Pull Request Requirements
+
+- Include clear description of changes
+- Link to related issues when applicable
+- Ensure CI pipeline passes all checks
+- For official plugin changes, coordinate with the maintenance team beforehand
+
+## Release & Registration
+
+### 1. Package and Release
+
+Follow the [official release guide](https://xpertai.cn/docs/plugin/) to package your plugin.
+
+### 2. Register Your Plugin
+
+Once released, register your plugin in the [plugin registry repository](https://github.com/xpert-ai/xpert-plugin-registry).
+
+### Required Metadata
+
+| Field | Description |
+|-------|-------------|
+| Plugin Name | Unique identifier for your plugin |
+| Version | Semantic version (e.g., 1.0.0) |
+| Description | Clear, concise explanation of functionality |
+| Dependencies | List of required dependencies and versions |
+| Maintainer | Contact information for support and updates |
+
+Keep your registry entry up to date with each release.
+
+## Support
+
+| Issue Type | Where to Get Help |
+|------------|------------------|
+| Platform issues | Contact XpertAI support or your enterprise customer success team |
+| Repository issues | Open a [GitHub Issue](https://github.com/xpert-ai/xpert-plugins/issues) with reproduction steps |
+| Plugin development questions | Consult the [documentation](https://xpertai.cn/docs/plugin/) or community resources |
+
+---
+
+<div align="center">
+  <strong>Thank you for contributing to the XpertAI plugin ecosystem! 🚀</strong>
+</div>
